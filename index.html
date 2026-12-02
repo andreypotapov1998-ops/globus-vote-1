@@ -3,28 +3,30 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-<title>Внутренний мир «Глобус» — Голосование за Манифест КО</title>
+<title>Внутренний мир «Глобус» — Голосование за Манифест КО (v2.0)</title>
 <style>
   :root {
-    --green: #008E38;
-    --green-dark: #0A5C28;
-    --green-soft: #EBF7EF;
-    --orange: #EC6608;
-    --orange-dark: #B84A00;
+    --green: #09884E;
+    --green-dark: #066338;
+    --green-soft: #ECFFDD;
+    --orange: #F27227;
+    --orange-light: #F2A900;
+    --orange-dark: #C25311;
     --orange-soft: #FFF3E8;
-    --card: rgba(255, 255, 255, 0.94);
+    --gold: #F2A900;
+    --gold-soft: #FEF9C3;
+    --card: rgba(255, 255, 255, 0.95);
     --card-solid: #FFFFFF;
-    --ink: #1F2937;
-    --mute: #4B5563;
-    --border: rgba(209, 213, 219, 0.85);
+    --ink: #1E293B;
+    --mute: #64748B;
+    --border: rgba(203, 213, 225, 0.9);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
     color: var(--ink);
     line-height: 1.45;
     min-height: 100vh;
-    /* Полноэкранный фон: Карта корпоративной культуры «Внутренний мир Глобус» */
     background-color: #1E3A5F;
     background-image:
       linear-gradient(180deg, rgba(15, 23, 42, 0.28) 0%, rgba(15, 23, 42, 0.36) 100%),
@@ -37,23 +39,23 @@
 
   /* Верхняя шапка */
   .topbar {
-    background: linear-gradient(90deg, rgba(236, 102, 8, 0.95) 0%, rgba(244, 123, 32, 0.95) 100%);
+    background: linear-gradient(90deg, rgba(242, 114, 39, 0.96) 0%, rgba(242, 169, 0, 0.95) 100%);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    color: #fff;
+    color: #FFFFFF;
     padding: 14px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 10px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
   }
   .topbar h1 { font-size: 19px; font-weight: 800; letter-spacing: 0.2px; }
-  .topbar .sub { font-size: 13px; opacity: 0.94; }
+  .topbar .sub { font-size: 13px; opacity: 0.95; }
   .badge-stage {
-    background: rgba(255, 255, 255, 0.22);
-    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.55);
     padding: 5px 12px;
     border-radius: 999px;
     font-size: 13px;
@@ -66,7 +68,7 @@
     padding: 0 14px;
   }
   .container.tv-wide {
-    max-width: 1360px;
+    max-width: 1420px;
     padding: 0 24px;
   }
 
@@ -74,11 +76,11 @@
     background: var(--card);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     border-radius: 14px;
     padding: 18px;
     margin-bottom: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
   }
   .card h2 { font-size: 18px; margin-bottom: 8px; color: var(--ink); }
   .card p.hint { font-size: 14px; color: var(--mute); margin-bottom: 12px; }
@@ -99,13 +101,69 @@
     font-family: inherit;
     background: var(--card-solid);
     color: var(--ink);
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    transition: border-color 0.15s;
   }
   textarea { min-height: 76px; resize: vertical; }
   select:focus, input:focus, textarea:focus {
     outline: none;
     border-color: var(--green);
   }
+  textarea.warn-limit {
+    border-color: var(--orange);
+    background: #FFFBF7;
+  }
+
+  .field-note {
+    font-size: 12px;
+    color: var(--mute);
+    margin: -2px 0 12px 0;
+  }
+  .team-locked-info {
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    color: var(--green-dark);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .char-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    margin: -2px 0 12px 0;
+    color: var(--mute);
+  }
+  .char-meta-row.is-warn {
+    color: var(--orange-dark);
+    font-weight: 700;
+  }
+  .char-warn-badge {
+    background: var(--orange-soft);
+    border: 1px solid var(--orange);
+    color: var(--orange-dark);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .example-chips {
+    font-size: 12px;
+    color: var(--mute);
+    background: #F8FAFC;
+    border-left: 3px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 0 6px 6px 0;
+    margin: -4px 0 12px 0;
+  }
+  .example-chips.do-ex { border-left-color: var(--green); }
+  .example-chips.dont-ex { border-left-color: var(--orange); }
 
   .btn {
     display: inline-flex;
@@ -122,9 +180,9 @@
   }
   .btn:active { transform: scale(0.98); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-green { background: var(--green); color: #fff; }
-  .btn-orange { background: var(--orange); color: #fff; }
-  .btn-outline { background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 1.5px solid var(--border); }
+  .btn-green { background: var(--green); color: #FFFFFF; }
+  .btn-orange { background: var(--orange); color: #FFFFFF; }
+  .btn-outline { background: rgba(255, 255, 255, 0.94); color: var(--ink); border: 1.5px solid var(--border); }
   .btn-full { width: 100%; }
 
   /* Вкладки 5 ценностей */
@@ -149,7 +207,7 @@
   .val-tab.active {
     background: var(--green);
     border-color: var(--green);
-    color: #fff;
+    color: #FFFFFF;
   }
   .val-tab.done {
     border-color: var(--green);
@@ -158,8 +216,64 @@
   }
   .val-tab.active.done {
     background: var(--green);
-    color: #fff;
+    color: #FFFFFF;
   }
+
+  /* Режим наблюдателя (Observer Mode) */
+  .observer-progress {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .observer-progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .observer-item {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--card-solid);
+  }
+  .observer-item.ready {
+    border-color: var(--green);
+    background: #FAFFFA;
+  }
+  .observer-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .observer-item-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .status-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .status-pill.ok { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--green); }
+  .status-pill.wait { background: #F1F5F9; color: var(--mute); border: 1px solid var(--border); }
+  .observer-rule-line {
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-top: 5px;
+  }
+  .observer-rule-line.do { background: var(--green-soft); color: var(--ink); }
+  .observer-rule-line.dont { background: var(--orange-soft); color: var(--ink); }
 
   /* Карточки выбора на голосовании */
   .vote-section-title {
@@ -182,6 +296,10 @@
     font-size: 15px;
     transition: all 0.15s;
   }
+  .vote-option.disabled-opt {
+    cursor: default;
+    opacity: 0.78;
+  }
   .vote-option.selected-do {
     border-color: var(--green);
     background: var(--green-soft);
@@ -191,6 +309,17 @@
     border-color: var(--orange);
     background: var(--orange-soft);
     font-weight: 600;
+  }
+  .vote-progress-pill {
+    display: inline-block;
+    background: #F1F5F9;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
   }
 
   /* Сообщения и баннеры */
@@ -211,7 +340,7 @@
   }
 
   .all-done-banner {
-    background: rgba(235, 247, 239, 0.96);
+    background: rgba(236, 255, 221, 0.97);
     backdrop-filter: blur(8px);
     border: 2px solid var(--green);
     border-radius: 14px;
@@ -219,39 +348,39 @@
     margin-bottom: 16px;
     text-align: center;
     color: var(--green-dark);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
   }
   .all-done-banner h3 { font-size: 17px; margin-bottom: 6px; }
   .all-done-banner p { font-size: 14px; color: var(--ink); }
 
   .wait-banner {
-    background: rgba(255, 243, 232, 0.95);
+    background: rgba(255, 243, 232, 0.96);
     backdrop-filter: blur(8px);
     border: 2px solid var(--orange);
     border-radius: 14px;
-    padding: 20px 18px;
+    padding: 18px;
     margin-bottom: 16px;
     text-align: center;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
   }
   .wait-banner h2 {
     font-size: 18px;
     color: var(--orange-dark);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .wait-banner p {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--ink);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .wait-pulse {
     display: inline-block;
-    background: #fff;
+    background: #FFFFFF;
     border: 1px solid var(--orange);
     color: var(--orange-dark);
     font-size: 13px;
     font-weight: 700;
-    padding: 6px 14px;
+    padding: 5px 14px;
     border-radius: 999px;
     margin-top: 4px;
   }
@@ -268,18 +397,24 @@
     -webkit-backdrop-filter: blur(10px);
     padding: 14px 18px;
     border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
     margin-bottom: 18px;
   }
   .tv-btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
   .tv-grid-2 {
     display: grid;
-    grid-template-columns: 330px 1fr;
+    grid-template-columns: 360px 1fr;
     gap: 18px;
     align-items: start;
   }
-  @media (max-width: 900px) { .tv-grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .tv-grid-2 { grid-template-columns: 1fr; } }
+
+  .tv-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
 
   .qr-box {
     background: rgba(255, 255, 255, 0.96);
@@ -288,15 +423,15 @@
     border-radius: 14px;
     padding: 16px;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
   }
   .qr-box img {
-    width: 250px;
-    height: 250px;
+    width: 220px;
+    height: 220px;
     display: block;
     margin: 10px auto;
     border-radius: 8px;
-    background: #fff;
+    background: #FFFFFF;
   }
   .qr-url {
     font-size: 12px;
@@ -317,35 +452,206 @@
     margin-bottom: 6px;
   }
 
-  /* Матрица готовности команд */
-  table.matrix {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-    background: #fff;
-    border-radius: 8px;
-    overflow: hidden;
+  /* Копилка решений (Модуль 3) */
+  .solutions-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid var(--orange-light);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
   }
-  table.matrix th, table.matrix td {
+  .solutions-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .solutions-list {
+    margin-top: 12px;
+    max-height: 260px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sol-item {
+    background: #F8FAFC;
     border: 1px solid var(--border);
-    padding: 10px 8px;
-    text-align: center;
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    position: relative;
   }
-  table.matrix th { background: #F9FAFB; font-weight: 700; }
-  .cell-ok { background: var(--green-soft); color: var(--green-dark); font-weight: 800; }
-  .cell-wait { color: #9CA3AF; }
-  .lead-tag { display: block; font-size: 11px; color: var(--mute); font-weight: 500; margin-top: 2px; }
+  .sol-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+  }
+  .sol-val-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--green-dark);
+    background: var(--green-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .sol-del-btn {
+    background: transparent;
+    border: none;
+    color: var(--mute);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .sol-del-btn:hover { color: #B91C1C; }
 
-  /* Живые столбики на ТВ */
+  /* 5 вертикальных колб/карточек на ТВ (Этап 1) */
+  .flasks-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+  }
+  @media (max-width: 1180px) { .flasks-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .flasks-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .flask-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  .flask-card.is-complete {
+    border-color: var(--green);
+  }
+  .flask-card.is-first {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 45%);
+    box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.28), 0 10px 24px rgba(242, 169, 0, 0.22);
+  }
+  .first-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(90deg, #F2A900, #F27227);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    box-shadow: 0 3px 10px rgba(242, 114, 39, 0.35);
+  }
+  .gold-star-svg {
+    width: 16px;
+    height: 16px;
+    fill: #FEF08A;
+    animation: starPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes starPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 2px #FFF); }
+    50% { transform: scale(1.24) rotate(12deg); filter: drop-shadow(0 0 6px #FEF08A); }
+  }
+  .flask-team-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.25;
+  }
+  .flask-team-slot {
+    font-size: 11px;
+    color: var(--mute);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .flask-tube {
+    width: 68px;
+    height: 195px;
+    border-radius: 34px;
+    border: 3px solid #CBD5E1;
+    background: #F1F5F9;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 3px 8px rgba(15, 23, 42, 0.09);
+    margin-bottom: 10px;
+  }
+  .flask-card.is-complete .flask-tube { border-color: var(--green); }
+  .flask-card.is-first .flask-tube { border-color: var(--gold); }
+  .flask-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, #16A34A 0%, #09884E 100%);
+    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flask-card.is-first .flask-fill {
+    background: linear-gradient(180deg, #F2A900 0%, #09884E 70%);
+  }
+  .flask-ticks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .flask-tick {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed rgba(100, 116, 139, 0.35);
+  }
+  .flask-pct-overlay {
+    position: relative;
+    z-index: 2;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .flask-checklist {
+    width: 100%;
+    text-align: left;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 8px;
+  }
+  .flask-check-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--mute);
+  }
+  .flask-check-row.ok {
+    color: var(--green-dark);
+    font-weight: 700;
+  }
+
+  /* Живые столбики на ТВ (Этап 2) */
   .tv-val-card {
     background: var(--card);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     border-radius: 14px;
     padding: 16px 18px;
     margin-bottom: 14px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
   }
   .tv-val-header {
     font-size: 18px;
@@ -373,7 +679,7 @@
   .bar-votes { font-weight: 800; white-space: nowrap; }
   .bar-track {
     height: 10px;
-    background: #E5E7EB;
+    background: #E2E8F0;
     border-radius: 999px;
     overflow: hidden;
   }
@@ -383,15 +689,22 @@
   /* Итоговый Манифест ТОП-5 */
   .manifest-winner {
     border-left: 5px solid var(--green);
-    background: #fff;
+    background: #FFFFFF;
     border-radius: 10px;
     padding: 14px 18px;
     margin-bottom: 12px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
   }
   .manifest-winner h3 { color: var(--orange-dark); font-size: 17px; margin-bottom: 8px; }
   .win-box-do { background: var(--green-soft); padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; font-size: 15px; }
   .win-box-dont { background: var(--orange-soft); padding: 10px 12px; border-radius: 8px; font-size: 15px; }
+  .win-author-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mute);
+    margin-left: 6px;
+  }
 
   .hidden { display: none !important; }
 </style>
@@ -401,19 +714,18 @@
 <div class="topbar">
   <div>
     <h1>Внутренний мир «Глобус» • Манифест отдела КО</h1>
-    <div class="sub">Интерактивный сбор и голосование за правила команды</div>
+    <div class="sub">Интерактивный сбор и голосование за правила команды (v2.0)</div>
   </div>
   <div id="stageBadge" class="badge-stage">Подключение...</div>
 </div>
 
-<!-- Ошибка подключения (если скрипт ещё не обновлён) -->
 <div id="globalErrBox" class="conn-error hidden">
   <div class="msg msg-err" id="globalErrText"></div>
 </div>
 
 <!-- ==================== ЭКРАН УЧАСТНИКА (СМАРТФОН) ==================== -->
 <div id="userApp" class="container hidden">
-  <!-- Ввод кода комнаты (если открыли сайт напрямую без QR-кода) -->
+  <!-- Ввод кода комнаты -->
   <div class="card hidden" id="roomCodeCard">
     <h2>Введите код комнаты с экрана ТВ</h2>
     <p class="hint">Обычно комната открывается сама при сканировании QR-кода. Если вы открыли ссылку вручную, введите 5-значный код с экрана переговорной (например, <strong>G4821</strong>).</p>
@@ -425,10 +737,11 @@
 
   <!-- Анкета входа и верификации -->
   <div class="card" id="teamSetupCard">
-    <h2>1. Представьтесь и выберите вашу мини-группу</h2>
-    <p class="hint">На этапе ввода правил заполнять формулировки сможет только <strong>первый верифицированный участник</strong> от команды. Остальные участники команды останутся на странице ожидания и автоматически перейдут к голосованию, когда его откроет тренер.</p>
+    <h2>1. Выберите вашу мини-группу</h2>
+    <p class="hint">Первый участник от команды задаёт название команды и вводит согласованные правила. Остальные участники команды видят статус заполнения в режиме наблюдателя и переходят к голосованию, когда его откроет тренер.</p>
+
     <label class="field-label" for="myTeamSelect">Ваша мини-группа (из Модуля 3):</label>
-    <select id="myTeamSelect">
+    <select id="myTeamSelect" onchange="onTeamSelectChange()">
       <option value="">— Выберите команду —</option>
       <option value="Команда 1">Команда 1</option>
       <option value="Команда 2">Команда 2</option>
@@ -436,69 +749,99 @@
       <option value="Команда 4">Команда 4</option>
       <option value="Команда 5">Команда 5</option>
     </select>
-    <label class="field-label" for="myNameInput">Ваше имя (обязательно):</label>
-    <input type="text" id="myNameInput" placeholder="Например: Алексей" />
-    <button class="btn btn-green btn-full" id="btnSaveProfile" onclick="saveProfile()">Пройти верификацию и продолжить</button>
+
+    <div id="teamNameExistingInfo" class="team-locked-info hidden"></div>
+
+    <div id="teamNameGroup" class="hidden">
+      <label class="field-label" for="myTeamNameInput">Название вашей команды (обязательно для 1-го представителя):</label>
+      <input type="text" id="myTeamNameInput" maxlength="60" placeholder="Например: Драйверы, Энергия КО, Команда А" />
+      <div class="field-note">Это название будет отображаться на экране ТВ и в итоговом отчёте вместо имён участников.</div>
+    </div>
+
+    <label class="field-label" for="myNameInput">Ваше имя (необязательно):</label>
+    <input type="text" id="myNameInput" maxlength="60" placeholder="Например: Алексей (можно оставить пустым)" />
+    <div class="field-note">Без фамилии, должности и email — поле можно оставить пустым.</div>
+
+    <button class="btn btn-green btn-full" id="btnSaveProfile" onclick="saveProfile()">Продолжить</button>
     <div id="setupMsg"></div>
   </div>
 
-  <!-- Экран ожидания для остальных участников команды -->
+  <!-- Режим наблюдателя (Observer Mode) для участников команды -->
   <div id="userWaitView" class="hidden">
     <div class="wait-banner">
-      <h2>Ожидайте начала голосования</h2>
-      <p id="waitLeadMessage">Один из участников вашей команды уже прошёл верификацию. Оставайтесь на этой странице и дождитесь начала голосования.</p>
-      <p style="font-size:13px; color:var(--mute);">Как только тренер откроет голосование, поле выбора правил откроется на этом экране автоматически.</p>
+      <h2>Режим наблюдателя • <span id="waitTeamTitle"></span></h2>
+      <p id="waitLeadMessage">Представитель вашей команды сейчас вносит согласованные правила. Наблюдайте за ходом заполнения ниже — экран обновляется автоматически каждые 4,5 секунды.</p>
       <div class="wait-pulse">Вы подключены: <span id="waitTeamInfo"></span></div>
+      <div class="observer-progress">
+        <div class="observer-progress-top">
+          <span>Прогресс команды:</span>
+          <span id="observerProgressText">0 из 5</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill-do" id="observerProgressBar" style="width:0%"></div></div>
+      </div>
     </div>
-    <div class="card" style="text-align:center;">
-      <p class="hint" style="margin-bottom:8px;">Экран проверяет статус автоматически каждые 5 секунд (или нажмите кнопку ниже):</p>
-      <button class="btn btn-outline" id="btnWaitRefresh" onclick="refreshState(true)">Обновить статус</button>
-      <div id="waitStatusHint" class="hint" style="margin-top:8px; margin-bottom:0; font-size:13px;"></div>
-      <div style="margin-top:12px;">
-        <button class="btn btn-outline" style="padding:7px 12px; font-size:12px; color:var(--mute);" onclick="changeTeamPrompt()">Ошиблись командой? Выбрать заново</button>
+
+    <div class="card">
+      <h2>Формулировки вашей команды по 5 ценностям</h2>
+      <div id="observerValuesList"></div>
+      <div style="text-align:center; margin-top:12px;">
+        <button class="btn btn-outline" id="btnWaitRefresh" onclick="refreshState(true)">Обновить статус</button>
+        <div id="waitStatusHint" class="hint" style="margin-top:8px; margin-bottom:0; font-size:13px;"></div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-outline" style="padding:7px 12px; font-size:12px; color:var(--mute);" onclick="changeTeamPrompt()">Ошиблись командой? Выбрать заново</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Этап 1: Сбор правил (только для первого верифицированного участника команды) -->
+  <!-- Этап 1: Сбор правил (для первого представителя команды) -->
   <div id="userCollectView" class="hidden">
     <div id="allDoneBanner" class="all-done-banner hidden">
-      <h3>✔ Отлично! Ваши ответы зафиксированы</h3>
-      <p>Все 5 ценностей вашей команды заполнены. Ожидайте начала голосования — экран переключится автоматически. При желании вы можете выбрать любую вкладку ниже и отредактировать текст.</p>
+      <h3>✔ Отлично! Все 5 ценностей вашей команды зафиксированы</h3>
+      <p>Ожидайте начала голосования — экран переключится автоматически. Вы можете нажать на любую вкладку ниже, чтобы при необходимости отредактировать формулировки.</p>
     </div>
     <div class="card">
       <h2>Этап 1: Ввод правил от <span id="collectTeamLabel"></span></h2>
-      <p class="hint">Вы — верифицированный представитель команды (<strong id="collectLeadName"></strong>). Внесите по 1 согласованной паре правил в каждую из 5 ценностей (оба поля обязательны).</p>
+      <p class="hint">Внесите по 1 согласованной паре правил в каждую из 5 ценностей (рекомендуем до 5–7 слов / до 60 символов для плаката А1, максимум 85).</p>
       <div class="val-tabs" id="collectTabs"></div>
       <div id="collectFormArea">
-        <label class="field-label" style="color: var(--green-dark);">✔ В СЛОЖНЫХ СИТУАЦИЯХ МЫ ДЕЛАЕМ (НАШ СТАНДАРТ):</label>
-        <textarea id="inputDo" placeholder="Например: Предупреждаем коллегу за 24 часа при риске сдвига срока и сразу предлагаем 2 варианта решения"></textarea>
+        <label class="field-label" style="color: var(--green-dark);" for="inputDo">✔ МЫ ДЕЛАЕМ:</label>
+        <textarea id="inputDo" maxlength="85" oninput="updateCharCounter('inputDo', 'counterDo')" placeholder="Например: Выдерживаем паузу перед ответом"></textarea>
+        <div id="counterDo" class="char-meta-row"></div>
+        <div class="example-chips do-ex">Примеры: «Выдерживаем паузу перед ответом» / «Доводим начатое до конца»</div>
 
-        <label class="field-label" style="color: var(--orange-dark);">✖ МЫ НЕ ДЕЛАЕМ (ОТ ЧЕГО ОТКАЗЫВАЕМСЯ):</label>
-        <textarea id="inputDont" placeholder="Например: Не молчим до дня дедлайна и не ставим смежный отдел перед фактом задержки"></textarea>
+        <label class="field-label" style="color: var(--orange-dark);" for="inputDont">✖ МЫ НЕ ДЕЛАЕМ:</label>
+        <textarea id="inputDont" maxlength="85" oninput="updateCharCounter('inputDont', 'counterDont')" placeholder="Например: Не отвечаем на эмоциях"></textarea>
+        <div id="counterDont" class="char-meta-row"></div>
+        <div class="example-chips dont-ex">Примеры: «Не отвечаем на эмоциях» / «Не футболим задачи»</div>
 
-        <button class="btn btn-green btn-full" id="btnSaveRule" onclick="sendRule()">Сохранить правило для этой ценности</button>
+        <button class="btn btn-green btn-full" id="btnSaveRule" onclick="sendRule()">Сохранить правило и перейти дальше</button>
         <div id="collectMsg"></div>
       </div>
     </div>
     <div class="card" style="text-align:center;">
-      <p class="hint" style="margin-bottom:8px;">Когда тренер откроет этап голосования, экран обновится автоматически (или нажмите кнопку ниже):</p>
+      <p class="hint" style="margin-bottom:8px;">Когда тренер откроет этап голосования, экран обновится автоматически:</p>
       <button class="btn btn-outline" id="btnManualRefresh" onclick="refreshState(true)">Обновить статус</button>
       <div id="refreshStatusHint" class="hint" style="margin-top:8px; margin-bottom:0; font-size:13px;"></div>
     </div>
   </div>
 
-  <!-- Этап 2: Раздельное голосование (открывается у ВСЕХ участников команды) -->
+  <!-- Этап 2: Поценностное голосование -->
   <div id="userVoteView" class="hidden">
     <div class="card">
       <h2>Этап 2: Голосование за ТОП-1 правила</h2>
-      <p class="hint">Вы голосуете как участник <strong id="voteTeamLabel"></strong>. Формулировки вашей команды скрыты автоматически. В каждой из 5 ценностей выберите <strong>1 лучшее «МЫ ДЕЛАЕМ»</strong> и <strong>1 лучшее «МЫ НЕ ДЕЛАЕМ»</strong>.</p>
+      <p class="hint">Вы голосуете как участник <strong id="voteTeamLabel"></strong> (правила вашей команды скрыты). По каждой ценности выберите 1 «МЫ ДЕЛАЕМ» и 1 «МЫ НЕ ДЕЛАЕМ» и сразу отправьте голос.</p>
+      <div id="voteProgressPill" class="vote-progress-pill">Проголосовано: 0 из 5</div>
       <div class="val-tabs" id="voteTabs"></div>
-      <div id="voteOptionsArea"></div>
-      <div style="margin-top:16px;">
-        <button class="btn btn-orange btn-full" id="btnSubmitVotes" onclick="sendAllVotes()">Отправить мой голос по всем 5 ценностям</button>
-        <div id="voteMsg"></div>
+      <div id="voteAllDoneBanner" class="all-done-banner hidden">
+        <h3>✔ Спасибо! Все ваши голоса учтены</h3>
+        <p>Смотрите живые результаты голосования на большом экране. Ожидайте подведения итогов тренером.</p>
       </div>
+      <div id="voteOptionsArea"></div>
+      <div id="voteSubmitWrap" style="margin-top:16px;">
+        <button class="btn btn-orange btn-full" id="btnSubmitSingleVote" onclick="sendSingleValueVote()">Отдать голос за эту ценность →</button>
+      </div>
+      <div id="voteMsg"></div>
     </div>
   </div>
 
@@ -514,11 +857,10 @@
 
 <!-- ==================== ЭКРАН ТРЕНЕРА / ТВ В ПЕРЕГОВОРНОЙ ==================== -->
 <div id="tvApp" class="container tv-wide hidden">
-  <!-- Экран запуска новой комнаты / возврата в существующую -->
   <div id="tvLobbyView" class="hidden" style="max-width:680px; margin:0 auto;">
     <div class="card">
       <h2>Запуск новой сессии голосования</h2>
-      <p class="hint">Укажите название отдела или группы — система создаст <strong>отдельную независимую комнату</strong> со своим QR-кодом. Несколько руководителей могут проводить тренинги одновременно, не мешая друг другу, а итоги каждого проведения сохранятся в отдельный лист Google Таблицы.</p>
+      <p class="hint">Укажите название отдела или группы — система создаст отдельную комнату со своим QR-кодом. Итоги каждого проведения сохраняются в отдельный лист Google Таблицы.</p>
       <label class="field-label" for="deptNameInput">Название подразделения / группы КО:</label>
       <input type="text" id="deptNameInput" placeholder="Например: Отдел закупок или ИТ-дирекция" />
       <button class="btn btn-green btn-full" id="btnCreateRoom" onclick="createNewRoom()">Создать комнату и показать QR-код</button>
@@ -530,7 +872,6 @@
     </div>
   </div>
 
-  <!-- Рабочая панель активной комнаты на ТВ -->
   <div id="tvActiveView" class="hidden">
     <div class="tv-controls">
       <div class="tv-btn-group">
@@ -550,16 +891,37 @@
     </div>
 
     <div class="tv-grid-2">
-      <!-- Левая колонка: QR-код -->
-      <div class="qr-box">
-        <h3 style="color:var(--green-dark); margin-bottom:4px;">Подключайтесь со смартфона</h3>
-        <p style="font-size:13px; color:var(--mute);">Комната: <strong id="qrRoomCode" style="color:var(--orange-dark);"></strong></p>
-        <img id="qrImage" src="" alt="QR-код для участников" />
-        <div class="qr-url" id="qrUrlText"></div>
-        <div class="qr-short-box">
-          <label class="field-label" style="font-size:11px; color:var(--mute);">Своя короткая ссылка для этой комнаты (если нужно):</label>
-          <input type="text" id="shortUrlInput" placeholder="Оставьте пустым — ссылка и так короткая" />
-          <button class="btn btn-outline btn-full" style="padding:7px; font-size:12px;" onclick="applyShortUrl()">Обновить QR-код</button>
+      <!-- Левая колонка: QR-код + Копилка решений (вне перерисовываемой зоны) -->
+      <div class="tv-sidebar">
+        <div class="qr-box">
+          <h3 style="color:var(--green-dark); margin-bottom:4px;">Подключайтесь со смартфона</h3>
+          <p style="font-size:13px; color:var(--mute);">Комната: <strong id="qrRoomCode" style="color:var(--orange-dark);"></strong></p>
+          <img id="qrImage" src="" alt="QR-код для участников" />
+          <div class="qr-url" id="qrUrlText"></div>
+          <div class="qr-short-box">
+            <label class="field-label" style="font-size:11px; color:var(--mute);" for="shortUrlInput">Своя короткая ссылка для этой комнаты (если нужно):</label>
+            <input type="text" id="shortUrlInput" placeholder="Оставьте пустым — ссылка и так короткая" />
+            <button class="btn btn-outline btn-full" style="padding:7px; font-size:12px;" onclick="applyShortUrl()">Обновить QR-код</button>
+          </div>
+        </div>
+
+        <!-- Модуль 3: Копилка решений -->
+        <div class="solutions-card" id="tvSolutionsCard">
+          <h3>Копилка решений (Модуль 3)</h3>
+          <p class="hint" style="font-size:12px; margin-bottom:10px;">Быстрая фиксация формулировок и шагов Конструктора во время выступлений групп.</p>
+          <label class="field-label" for="solValueSelect">Ценность:</label>
+          <select id="solValueSelect" style="font-size:14px; padding:8px 10px;">
+            <option value="v1">Атмосфера уважения</option>
+            <option value="v2">Океан гостеприимства</option>
+            <option value="v3">Вершины развития</option>
+            <option value="v4">Горизонты возможностей</option>
+            <option value="v5">Поле ответственности</option>
+          </select>
+          <label class="field-label" for="solTextInput">Формулировка / шаг Конструктора:</label>
+          <textarea id="solTextInput" style="min-height:66px; font-size:14px;" placeholder="Например: Встреча 1:1 по пятницам с повесткой за сутки"></textarea>
+          <button class="btn btn-green btn-full" id="btnSaveSolution" style="padding:10px; font-size:14px;" onclick="saveSolution()">Сохранить в копилку</button>
+          <div id="solMsg"></div>
+          <div class="solutions-list" id="tvSolutionsList"></div>
         </div>
       </div>
 
@@ -570,11 +932,9 @@
 </div>
 
 <script>
-  /**
-   * ССЫЛКА НА ВАШ GOOGLE APPS SCRIPT (чистая, без /u/5/ — работает в фоне как база данных)
-   * Если вы создадите НОВОЕ развёртывание, просто обновите эту строку.
-   */
   const API_URL = 'https://script.google.com/macros/s/AKfycbw9kA_coXBtIsIU1P44h9f0TrXOcLrBqUT4qCSUC0TxxgaxdHt7X8o0p6IjyP60ReCj/exec';
+  const SOFT_LIMIT = 60;
+  const HARD_LIMIT = 85;
 
   const urlParams = new URLSearchParams(window.location.search);
   const INITIAL_MODE = urlParams.get('mode') === 'tv' ? 'tv' : 'user';
@@ -591,13 +951,16 @@
   let activeCollectValId = 'v1';
   let activeVoteValId = 'v1';
   let userChoices = {};
-  let hasVotedSessions = JSON.parse(localStorage.getItem('globus_kk_voted_sessions') || '{}');
+  let votedValuesBySession = JSON.parse(localStorage.getItem('globus_kk_voted_values') || '{}');
   let pollTimer = null;
 
-  /* ==================== СЕТЕВЫЕ ЗАПРОСЫ К GOOGLE ТАБЛИЦЕ (БЕЗ COOKIE GOOGLE!) ==================== */
+  /* ==================== СЕТЕВЫЕ ЗАПРОСЫ ==================== */
   async function apiGetState(sessionId) {
-    const q = sessionId ? ('?session=' + encodeURIComponent(sessionId) + '&t=' + Date.now()) : ('?t=' + Date.now());
-    const res = await fetch(API_URL + q, {
+    const params = [];
+    if (sessionId) params.push('session=' + encodeURIComponent(sessionId));
+    if (INITIAL_MODE === 'user' && myVoterId) params.push('voterId=' + encodeURIComponent(myVoterId));
+    params.push('t=' + Date.now());
+    const res = await fetch(API_URL + '?' + params.join('&'), {
       method: 'GET',
       credentials: 'omit',
       redirect: 'follow'
@@ -627,6 +990,14 @@
     } else {
       box.classList.add('hidden');
     }
+  }
+
+  function getTeamDisplayName(teamKey) {
+    if (!teamKey) return '';
+    if (state && state.teamNames && state.teamNames[teamKey]) {
+      return state.teamNames[teamKey];
+    }
+    return teamKey;
   }
 
   function updateQrDisplay() {
@@ -745,7 +1116,7 @@
     updateQrDisplay();
     refreshState(false);
     if (pollTimer) clearInterval(pollTimer);
-    pollTimer = setInterval(function() { refreshState(false); }, 4000);
+    pollTimer = setInterval(function() { refreshState(false); }, 3000);
   }
 
   function joinRoomByCode() {
@@ -765,37 +1136,81 @@
   function startUserPolling() {
     refreshState(false);
     if (pollTimer) clearInterval(pollTimer);
-    pollTimer = setInterval(function() { refreshState(false); }, 5000);
+    pollTimer = setInterval(function() { refreshState(false); }, 4500);
+  }
+
+  function syncTeamSelectOptions() {
+    if (!state || !state.teams) return;
+    const sel = document.getElementById('myTeamSelect');
+    const prev = sel.value;
+    for (let i = 1; i < sel.options.length; i++) {
+      const opt = sel.options[i];
+      const key = opt.value;
+      const custom = (state.teamNames && state.teamNames[key]) ? state.teamNames[key] : key;
+      opt.textContent = custom !== key ? (key + ' — «' + custom + '»') : key;
+    }
+    if (prev) sel.value = prev;
+    onTeamSelectChange();
+  }
+
+  function onTeamSelectChange() {
+    const selTeam = document.getElementById('myTeamSelect').value;
+    const nameGroup = document.getElementById('teamNameGroup');
+    const existingInfo = document.getElementById('teamNameExistingInfo');
+    if (!selTeam) {
+      nameGroup.classList.add('hidden');
+      existingInfo.classList.add('hidden');
+      return;
+    }
+    const leadInfo = (state && state.teamLeads && state.teamLeads[selTeam]) ? state.teamLeads[selTeam] : null;
+    if (leadInfo && leadInfo.teamName) {
+      nameGroup.classList.add('hidden');
+      existingInfo.textContent = 'Название команды уже установлено: «' + leadInfo.teamName + '»';
+      existingInfo.classList.remove('hidden');
+    } else if (!state || state.stage === 'collect') {
+      existingInfo.classList.add('hidden');
+      nameGroup.classList.remove('hidden');
+    } else {
+      existingInfo.classList.add('hidden');
+      nameGroup.classList.add('hidden');
+    }
   }
 
   async function saveProfile() {
     const t = document.getElementById('myTeamSelect').value;
+    const tName = document.getElementById('myTeamNameInput').value.trim();
     const n = document.getElementById('myNameInput').value.trim();
     const setupMsg = document.getElementById('setupMsg');
+
     if (!t) {
-      setupMsg.innerHTML = '<div class="msg msg-err">Пожалуйста, выберите номер вашей мини-группы.</div>';
+      setupMsg.innerHTML = '<div class="msg msg-err">Пожалуйста, выберите вашу мини-группу.</div>';
       return;
     }
-    if (!n) {
-      setupMsg.innerHTML = '<div class="msg msg-err">Пожалуйста, введите ваше имя для верификации.</div>';
+
+    const leadExists = !!(state && state.teamLeads && state.teamLeads[t]);
+    const isCollect = !state || state.stage === 'collect';
+    if (!leadExists && isCollect && !tName) {
+      setupMsg.innerHTML = '<div class="msg msg-err">Укажите название вашей команды (например: Драйверы, Энергия КО, Команда А).</div>';
       return;
     }
+
     setupMsg.innerHTML = '';
     const btn = document.getElementById('btnSaveProfile');
     btn.disabled = true;
-    btn.textContent = 'Проверяю...';
+    btn.textContent = 'Подключаюсь...';
 
     try {
       const res = await apiPost('registerParticipant', {
         sessionId: currentSessionId,
         voterId: myVoterId,
         team: t,
+        teamName: tName,
         name: n
       });
       btn.disabled = false;
-      btn.textContent = 'Пройти верификацию и продолжить';
+      btn.textContent = 'Продолжить';
       if (!res.ok) {
-        setupMsg.innerHTML = '<div class="msg msg-err">' + escapeHtml(res.error || 'Ошибка верификации') + '</div>';
+        setupMsg.innerHTML = '<div class="msg msg-err">' + escapeHtml(res.error || 'Ошибка входа') + '</div>';
         return;
       }
       myTeam = t;
@@ -808,7 +1223,7 @@
       refreshState(false);
     } catch (err) {
       btn.disabled = false;
-      btn.textContent = 'Пройти верификацию и продолжить';
+      btn.textContent = 'Продолжить';
       setupMsg.innerHTML = '<div class="msg msg-err">Нет связи с таблицей. Попробуйте ещё раз через пару секунд.</div>';
     }
   }
@@ -819,6 +1234,7 @@
     document.getElementById('userWaitView').classList.add('hidden');
     document.getElementById('userCollectView').classList.add('hidden');
     document.getElementById('teamSetupCard').classList.remove('hidden');
+    syncTeamSelectOptions();
   }
 
   async function refreshState(isManual) {
@@ -840,6 +1256,7 @@
       }
       showGlobalError('');
       state = data;
+      syncServerVotedValues();
       updateStageBadge();
       if (INITIAL_MODE === 'tv') renderTV();
       else renderUser();
@@ -867,6 +1284,24 @@
     }
   }
 
+  function syncServerVotedValues() {
+    if (!state || !state.sessionId) return;
+    if (!votedValuesBySession[state.sessionId]) {
+      votedValuesBySession[state.sessionId] = {};
+    }
+    if (Array.isArray(state.myVotedValueIds)) {
+      state.myVotedValueIds.forEach(function(vId) {
+        votedValuesBySession[state.sessionId][vId] = true;
+      });
+      localStorage.setItem('globus_kk_voted_values', JSON.stringify(votedValuesBySession));
+    }
+  }
+
+  function isValueVoted(valId) {
+    if (!state || !state.sessionId) return false;
+    return !!(votedValuesBySession[state.sessionId] && votedValuesBySession[state.sessionId][valId]);
+  }
+
   function updateStageBadge() {
     const b = document.getElementById('stageBadge');
     if (!state) return;
@@ -885,12 +1320,14 @@
     document.getElementById('userVoteView').classList.add('hidden');
     document.getElementById('userResultsView').classList.add('hidden');
 
-    if (!myTeam || !myName || myRegisteredSession !== state.sessionId) {
+    if (!myTeam || myRegisteredSession !== state.sessionId) {
       document.getElementById('teamSetupCard').classList.remove('hidden');
+      syncTeamSelectOptions();
       return;
     }
 
     document.getElementById('teamSetupCard').classList.add('hidden');
+    const teamDisplay = getTeamDisplayName(myTeam);
 
     if (state.stage === 'collect') {
       const leadInfo = (state.teamLeads && state.teamLeads[myTeam]) ? state.teamLeads[myTeam] : null;
@@ -898,19 +1335,18 @@
 
       if (isTeamLead) {
         document.getElementById('userCollectView').classList.remove('hidden');
-        document.getElementById('collectTeamLabel').textContent = myTeam;
-        document.getElementById('collectLeadName').textContent = myName;
+        document.getElementById('collectTeamLabel').textContent = '«' + teamDisplay + '»';
         renderCollectTabs();
       } else {
         document.getElementById('userWaitView').classList.remove('hidden');
-        const leadNameText = (leadInfo && leadInfo.name) ? (' (' + leadInfo.name + ')') : '';
-        document.getElementById('waitLeadMessage').textContent =
-          'Один из участников вашей команды' + leadNameText + ' уже прошёл верификацию. Оставайтесь на этой странице и дождитесь начала голосования.';
-        document.getElementById('waitTeamInfo').textContent = myName + ' • ' + myTeam;
+        document.getElementById('waitTeamTitle').textContent = '«' + teamDisplay + '»';
+        document.getElementById('waitTeamInfo').textContent = (myName ? (myName + ' • ') : '') + '«' + teamDisplay + '»';
+        renderObserverMode();
       }
     } else if (state.stage === 'vote') {
       document.getElementById('userVoteView').classList.remove('hidden');
-      document.getElementById('voteTeamLabel').textContent = myTeam;
+      document.getElementById('voteTeamLabel').textContent = '«' + teamDisplay + '»';
+      ensureActiveVoteValue();
       renderVoteUI();
     } else {
       document.getElementById('userResultsView').classList.remove('hidden');
@@ -918,18 +1354,62 @@
     }
   }
 
+  function renderObserverMode() {
+    const teamRules = state.rules.filter(function(r) { return r.team === myTeam; });
+    const filledCount = state.values.filter(function(v) {
+      return teamRules.some(function(r) { return r.valueId === v.id; });
+    }).length;
+    const totalCount = state.values.length;
+    const pct = Math.round((filledCount / totalCount) * 100);
+
+    document.getElementById('observerProgressText').textContent = filledCount + ' из ' + totalCount + ' (' + pct + '%)';
+    document.getElementById('observerProgressBar').style.width = pct + '%';
+
+    const leadMsg = document.getElementById('waitLeadMessage');
+    if (filledCount >= totalCount) {
+      leadMsg.textContent = 'Все 5 ценностей вашей команды заполнены! Ожидайте, пока тренер откроет этап голосования.';
+    } else {
+      leadMsg.textContent = 'Представитель вашей команды сейчас вносит согласованные правила. Наблюдайте за ходом заполнения ниже (обновление каждые 4,5 сек).';
+    }
+
+    let html = '';
+    state.values.forEach(function(v) {
+      const r = teamRules.find(function(item) { return item.valueId === v.id; });
+      if (r) {
+        html += '<div class="observer-item ready">' +
+          '<div class="observer-item-head">' +
+            '<span class="observer-item-title">' + escapeHtml(v.name) + '</span>' +
+            '<span class="status-pill ok">✔ Готово</span>' +
+          '</div>' +
+          '<div class="observer-rule-line do"><strong>МЫ ДЕЛАЕМ:</strong> ' + escapeHtml(r.doText) + '</div>' +
+          '<div class="observer-rule-line dont"><strong>МЫ НЕ ДЕЛАЕМ:</strong> ' + escapeHtml(r.dontText) + '</div>' +
+        '</div>';
+      } else {
+        html += '<div class="observer-item">' +
+          '<div class="observer-item-head">' +
+            '<span class="observer-item-title">' + escapeHtml(v.name) + '</span>' +
+            '<span class="status-pill wait">⏳ В ожидании</span>' +
+          '</div>' +
+          '<div style="font-size:13px; color:var(--mute);">Представитель ещё заполняет формулировки по этой ценности...</div>' +
+        '</div>';
+      }
+    });
+    document.getElementById('observerValuesList').innerHTML = html;
+  }
+
   function renderCollectTabs() {
     const wrap = document.getElementById('collectTabs');
     wrap.innerHTML = '';
     let savedCount = 0;
     state.values.forEach(function(v) {
-      const existing = state.rules.find(r => r.team === myTeam && r.valueId === v.id);
+      const existing = state.rules.find(function(r) { return r.team === myTeam && r.valueId === v.id; });
       if (existing) savedCount++;
       const btn = document.createElement('button');
       btn.className = 'val-tab' + (v.id === activeCollectValId ? ' active' : '') + (existing ? ' done' : '');
       btn.textContent = (existing ? '✔ ' : '') + v.name;
       btn.onclick = function() {
         activeCollectValId = v.id;
+        lastLoadedCollectKey = '';
         loadCollectInputs();
         renderCollectTabs();
       };
@@ -949,12 +1429,38 @@
     const key = state.sessionId + '_' + myTeam + '_' + activeCollectValId;
     if (lastLoadedCollectKey === key) return;
     lastLoadedCollectKey = key;
-    const existing = state.rules.find(r => r.team === myTeam && r.valueId === activeCollectValId);
+    const existing = state.rules.find(function(r) { return r.team === myTeam && r.valueId === activeCollectValId; });
     document.getElementById('inputDo').value = existing ? existing.doText : '';
     document.getElementById('inputDont').value = existing ? existing.dontText : '';
-    document.getElementById('collectMsg').innerHTML = existing
-      ? '<div class="msg msg-ok">✔ Правило вашей команды для этой ценности уже сохранено (можно отредактировать).</div>'
-      : '';
+    updateCharCounter('inputDo', 'counterDo');
+    updateCharCounter('inputDont', 'counterDont');
+    if (existing) {
+      document.getElementById('collectMsg').innerHTML =
+        '<div class="msg msg-ok">✔ Правило вашей команды для этой ценности сохранено (можно отредактировать).</div>';
+    }
+  }
+
+  function updateCharCounter(inputId, counterId) {
+    const el = document.getElementById(inputId);
+    const counter = document.getElementById(counterId);
+    if (!el || !counter) return;
+    if (el.value.length > HARD_LIMIT) {
+      el.value = el.value.slice(0, HARD_LIMIT);
+    }
+    const len = el.value.length;
+    const words = el.value.trim() ? el.value.trim().split(/\s+/).length : 0;
+
+    if (len > SOFT_LIMIT) {
+      el.classList.add('warn-limit');
+      counter.classList.add('is-warn');
+      counter.innerHTML =
+        '<span>' + len + ' / ' + SOFT_LIMIT + ' симв. (предел ' + HARD_LIMIT + ', слов: ' + words + ')</span>' +
+        '<span class="char-warn-badge">Сократите для плаката А1</span>';
+    } else {
+      el.classList.remove('warn-limit');
+      counter.classList.remove('is-warn');
+      counter.textContent = len + ' / ' + SOFT_LIMIT + ' симв. (предел ' + HARD_LIMIT + ', слов: ' + words + ')';
+    }
   }
 
   async function sendRule() {
@@ -965,28 +1471,61 @@
       msg.innerHTML = '<div class="msg msg-err">Заполните оба поля: и «МЫ ДЕЛАЕМ», и «МЫ НЕ ДЕЛАЕМ».</div>';
       return;
     }
+    if (doText.length > HARD_LIMIT || dontText.length > HARD_LIMIT) {
+      msg.innerHTML = '<div class="msg msg-err">Сократите формулировку до ' + HARD_LIMIT + ' символов для плаката А1.</div>';
+      return;
+    }
     const btn = document.getElementById('btnSaveRule');
     btn.disabled = true;
     btn.textContent = 'Сохраняю...';
 
+    const savedValId = activeCollectValId;
     try {
       const res = await apiPost('submitTeamRule', {
         sessionId: currentSessionId,
         voterId: myVoterId,
         team: myTeam,
-        valueId: activeCollectValId,
+        valueId: savedValId,
         doText: doText,
         dontText: dontText
       });
       btn.disabled = false;
-      btn.textContent = 'Сохранить правило для этой ценности';
+      btn.textContent = 'Сохранить правило и перейти дальше';
       if (res.ok) {
-        const nextMissing = state.values.find(v =>
-          v.id !== activeCollectValId && !state.rules.some(r => r.team === myTeam && r.valueId === v.id)
-        );
+        // Локально обновляем состояние до фонового refreshState для мгновенного автоперехода
+        const valObj = state.values.find(function(v) { return v.id === savedValId; });
+        const existingIdx = state.rules.findIndex(function(r) { return r.team === myTeam && r.valueId === savedValId; });
+        const newRuleObj = {
+          ruleId: res.ruleId,
+          team: myTeam,
+          teamName: getTeamDisplayName(myTeam),
+          valueId: savedValId,
+          valueName: valObj ? valObj.name : savedValId,
+          doText: doText,
+          dontText: dontText
+        };
+        if (existingIdx >= 0) state.rules[existingIdx] = newRuleObj;
+        else state.rules.push(newRuleObj);
+
+        const curIdx = state.values.findIndex(function(v) { return v.id === savedValId; });
+        let nextMissing = null;
+        for (let offset = 1; offset < state.values.length; offset++) {
+          const candidate = state.values[(curIdx + offset) % state.values.length];
+          const hasRule = state.rules.some(function(r) { return r.team === myTeam && r.valueId === candidate.id; });
+          if (!hasRule) {
+            nextMissing = candidate;
+            break;
+          }
+        }
+
         if (nextMissing) {
-          msg.innerHTML = '<div class="msg msg-ok">✔ Сохранено! Переходите к следующей ценности: «' + escapeHtml(nextMissing.name) + '».</div>';
+          activeCollectValId = nextMissing.id;
+          lastLoadedCollectKey = '';
+          renderCollectTabs();
+          msg.innerHTML = '<div class="msg msg-ok">✔ Правило сохранено! Открыта следующая ценность: «' + escapeHtml(nextMissing.name) + '».</div>';
         } else {
+          lastLoadedCollectKey = '';
+          renderCollectTabs();
           msg.innerHTML = '<div class="msg msg-ok">✔ Отлично! Все 5 ответов вашей команды зафиксированы, ожидайте начала голосования.</div>';
         }
         refreshState(false);
@@ -995,156 +1534,326 @@
       }
     } catch (err) {
       btn.disabled = false;
-      btn.textContent = 'Сохранить правило для этой ценности';
+      btn.textContent = 'Сохранить правило и перейти дальше';
       msg.innerHTML = '<div class="msg msg-err">Ошибка связи при сохранении. Нажмите кнопку ещё раз.</div>';
     }
   }
 
+  /* ---------- Этап 2: Поценностное голосование ---------- */
+  function getVotableValues() {
+    if (!state || !state.values) return [];
+    return state.values.filter(function(v) {
+      return state.rules.some(function(r) { return r.valueId === v.id && r.team !== myTeam; });
+    });
+  }
+
+  function ensureActiveVoteValue() {
+    const votable = getVotableValues();
+    if (votable.length === 0) return;
+    const isCurrentVotable = votable.some(function(v) { return v.id === activeVoteValId; });
+    if (!isCurrentVotable) {
+      const firstUnvoted = votable.find(function(v) { return !isValueVoted(v.id); });
+      activeVoteValId = firstUnvoted ? firstUnvoted.id : votable[0].id;
+    }
+  }
+
   function renderVoteUI() {
-    const alreadyVoted = !!hasVotedSessions[state.sessionId];
-    const btnSubmit = document.getElementById('btnSubmitVotes');
-    if (alreadyVoted) {
-      btnSubmit.disabled = true;
-      btnSubmit.textContent = '✔ Ваш голос уже учтён!';
+    const votable = getVotableValues();
+    const votedCount = votable.filter(function(v) { return isValueVoted(v.id); }).length;
+    document.getElementById('voteProgressPill').textContent = 'Проголосовано: ' + votedCount + ' из ' + votable.length;
+
+    const allDoneBanner = document.getElementById('voteAllDoneBanner');
+    if (votable.length > 0 && votedCount >= votable.length) {
+      allDoneBanner.classList.remove('hidden');
     } else {
-      btnSubmit.disabled = false;
-      btnSubmit.textContent = 'Отправить мой голос по всем 5 ценностям';
+      allDoneBanner.classList.add('hidden');
     }
 
     const tabsWrap = document.getElementById('voteTabs');
     tabsWrap.innerHTML = '';
     state.values.forEach(function(v) {
-      const ch = userChoices[v.id] || {};
-      const isDone = !!(ch.doRuleId && ch.dontRuleId);
+      const isDone = isValueVoted(v.id);
       const btn = document.createElement('button');
       btn.className = 'val-tab' + (v.id === activeVoteValId ? ' active' : '') + (isDone ? ' done' : '');
       btn.textContent = (isDone ? '✔ ' : '') + v.name;
       btn.onclick = function() {
         activeVoteValId = v.id;
+        document.getElementById('voteMsg').innerHTML = '';
         renderVoteUI();
       };
       tabsWrap.appendChild(btn);
     });
 
     const area = document.getElementById('voteOptionsArea');
-    const foreignRules = state.rules.filter(r => r.valueId === activeVoteValId && r.team !== myTeam);
+    const submitWrap = document.getElementById('voteSubmitWrap');
+    const btnSubmit = document.getElementById('btnSubmitSingleVote');
+    const foreignRules = state.rules.filter(function(r) { return r.valueId === activeVoteValId && r.team !== myTeam; });
+
     if (foreignRules.length === 0) {
       area.innerHTML = '<p class="hint">По этой ценности пока нет вариантов от других команд.</p>';
+      submitWrap.classList.add('hidden');
       return;
     }
 
+    submitWrap.classList.remove('hidden');
+    const valVoted = isValueVoted(activeVoteValId);
+    if (valVoted) {
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = '✔ Голос по этой ценности учтён';
+    } else {
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = 'Отдать голос за эту ценность →';
+    }
+
     const ch = userChoices[activeVoteValId] || {};
-    let html = '<div class="vote-section-title do-title">✔ Выберите 1 лучшее правило «МЫ ДЕЛАЕМ»:</div>';
+    let html = '';
+    if (valVoted) {
+      html += '<div class="msg msg-ok" style="margin-bottom:10px;">✔ Ваш голос по этой ценности уже учтён. Выберите другую вкладку сверху, чтобы продолжить.</div>';
+    }
+
+    html += '<div class="vote-section-title do-title">✔ Выберите 1 лучшее правило «МЫ ДЕЛАЕМ»:</div>';
     foreignRules.forEach(function(r) {
       const sel = ch.doRuleId === r.ruleId ? ' selected-do' : '';
-      html += '<div class="vote-option' + sel + '" onclick="pickChoice(\'' + activeVoteValId + '\', \'do\', \'' + r.ruleId + '\')">' + escapeHtml(r.doText) + '</div>';
+      const dis = valVoted ? ' disabled-opt' : '';
+      html += '<div class="vote-option' + sel + dis + '" data-val="' + escapeHtml(activeVoteValId) + '" data-type="do" data-rule="' + escapeHtml(r.ruleId) + '" onclick="handlePickChoice(this)">' +
+        escapeHtml(r.doText) + '</div>';
     });
 
     html += '<div class="vote-section-title dont-title">✖ Выберите 1 лучшее правило «МЫ НЕ ДЕЛАЕМ»:</div>';
     foreignRules.forEach(function(r) {
       const sel = ch.dontRuleId === r.ruleId ? ' selected-dont' : '';
-      html += '<div class="vote-option' + sel + '" onclick="pickChoice(\'' + activeVoteValId + '\', \'dont\', \'' + r.ruleId + '\')">' + escapeHtml(r.dontText) + '</div>';
+      const dis = valVoted ? ' disabled-opt' : '';
+      html += '<div class="vote-option' + sel + dis + '" data-val="' + escapeHtml(activeVoteValId) + '" data-type="dont" data-rule="' + escapeHtml(r.ruleId) + '" onclick="handlePickChoice(this)">' +
+        escapeHtml(r.dontText) + '</div>';
     });
 
     area.innerHTML = html;
   }
 
-  function pickChoice(valId, type, ruleId) {
-    if (hasVotedSessions[state.sessionId]) return;
+  function handlePickChoice(el) {
+    const valId = el.getAttribute('data-val');
+    const type = el.getAttribute('data-type');
+    const ruleId = el.getAttribute('data-rule');
+    if (isValueVoted(valId)) return;
     if (!userChoices[valId]) userChoices[valId] = {};
     if (type === 'do') userChoices[valId].doRuleId = ruleId;
     else userChoices[valId].dontRuleId = ruleId;
     renderVoteUI();
   }
 
-  async function sendAllVotes() {
+  async function sendSingleValueVote() {
     const msg = document.getElementById('voteMsg');
-    let missing = [];
-    state.values.forEach(function(v) {
-      const foreignCount = state.rules.filter(r => r.valueId === v.id && r.team !== myTeam).length;
-      if (foreignCount === 0) return;
-      const ch = userChoices[v.id] || {};
-      if (!ch.doRuleId || !ch.dontRuleId) missing.push(v.name);
-    });
-
-    if (missing.length > 0) {
-      msg.innerHTML = '<div class="msg msg-err">Пожалуйста, выберите оба варианта («Мы делаем» и «Мы не делаем») для ценностей: ' + missing.join(', ') + '</div>';
+    const targetValId = activeVoteValId;
+    if (isValueVoted(targetValId)) {
+      msg.innerHTML = '<div class="msg msg-ok">Голос за эту ценность уже учтён.</div>';
       return;
     }
 
-    const btn = document.getElementById('btnSubmitVotes');
+    const ch = userChoices[targetValId] || {};
+    if (!ch.doRuleId || !ch.dontRuleId) {
+      msg.innerHTML = '<div class="msg msg-err">Пожалуйста, выберите 1 вариант «МЫ ДЕЛАЕМ» и 1 вариант «МЫ НЕ ДЕЛАЕМ».</div>';
+      return;
+    }
+
+    const btn = document.getElementById('btnSubmitSingleVote');
     btn.disabled = true;
     btn.textContent = 'Отправляю голос...';
+    msg.innerHTML = '';
 
     try {
-      const res = await apiPost('submitParticipantVotes', {
+      const res = await apiPost('submitSingleValueVote', {
         sessionId: currentSessionId,
         voterId: myVoterId,
         voterName: myName,
         voterTeam: myTeam,
-        choices: userChoices
+        valueId: targetValId,
+        doRuleId: ch.doRuleId,
+        dontRuleId: ch.dontRuleId
       });
+
       if (res.ok) {
-        hasVotedSessions[state.sessionId] = true;
-        localStorage.setItem('globus_kk_voted_sessions', JSON.stringify(hasVotedSessions));
-        btn.textContent = '✔ Ваш голос учтён!';
-        msg.innerHTML = '<div class="msg msg-ok">Спасибо! Ваш голос учтён — смотрите живые результаты на большом экране.</div>';
+        if (!votedValuesBySession[state.sessionId]) votedValuesBySession[state.sessionId] = {};
+        votedValuesBySession[state.sessionId][targetValId] = true;
+        localStorage.setItem('globus_kk_voted_values', JSON.stringify(votedValuesBySession));
+
+        const votable = getVotableValues();
+        const curIdx = votable.findIndex(function(v) { return v.id === targetValId; });
+        let nextUnvoted = null;
+        for (let offset = 1; offset < votable.length; offset++) {
+          const candidate = votable[(curIdx + offset) % votable.length];
+          if (!isValueVoted(candidate.id)) {
+            nextUnvoted = candidate;
+            break;
+          }
+        }
+
+        const prevObj = state.values.find(function(v) { return v.id === targetValId; });
+        const prevName = prevObj ? prevObj.name : '';
+
+        if (nextUnvoted) {
+          activeVoteValId = nextUnvoted.id;
+          msg.innerHTML = '<div class="msg msg-ok">✔ Голос за «' + escapeHtml(prevName) + '» учтён! Переходим к ценности «' + escapeHtml(nextUnvoted.name) + '».</div>';
+        } else {
+          msg.innerHTML = '<div class="msg msg-ok">✔ Спасибо! Вы проголосовали по всем ценностям — смотрите живые результаты на экране ТВ.</div>';
+        }
+        renderVoteUI();
+        refreshState(false);
       } else {
         btn.disabled = false;
-        btn.textContent = 'Отправить мой голос по всем 5 ценностям';
+        btn.textContent = 'Отдать голос за эту ценность →';
         msg.innerHTML = '<div class="msg msg-err">' + escapeHtml(res.error || 'Ошибка отправки') + '</div>';
       }
     } catch (err) {
       btn.disabled = false;
-      btn.textContent = 'Отправить мой голос по всем 5 ценностям';
+      btn.textContent = 'Отдать голос за эту ценность →';
       msg.innerHTML = '<div class="msg msg-err">Ошибка связи при отправке голоса. Нажмите кнопку ещё раз.</div>';
     }
+  }
+
+  /* ==================== КОПИЛКА РЕШЕНИЙ (МОДУЛЬ 3 НА ТВ) ==================== */
+  async function saveSolution() {
+    const valId = document.getElementById('solValueSelect').value;
+    const textEl = document.getElementById('solTextInput');
+    const text = textEl.value.trim();
+    const msg = document.getElementById('solMsg');
+    if (!text) {
+      msg.innerHTML = '<div class="msg msg-err" style="font-size:12px; padding:7px 10px;">Введите текст решения или шага Конструктора.</div>';
+      return;
+    }
+    const btn = document.getElementById('btnSaveSolution');
+    btn.disabled = true;
+    btn.textContent = 'Сохраняю...';
+    msg.innerHTML = '';
+
+    try {
+      const res = await apiPost('addSolution', {
+        sessionId: currentSessionId,
+        valueId: valId,
+        text: text
+      });
+      btn.disabled = false;
+      btn.textContent = 'Сохранить в копилку';
+      if (res.ok) {
+        textEl.value = '';
+        msg.innerHTML = '<div class="msg msg-ok" style="font-size:12px; padding:7px 10px;">✔ Добавлено в копилку решений!</div>';
+        refreshState(false);
+      } else {
+        msg.innerHTML = '<div class="msg msg-err" style="font-size:12px; padding:7px 10px;">' + escapeHtml(res.error || 'Ошибка сохранения') + '</div>';
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Сохранить в копилку';
+      msg.innerHTML = '<div class="msg msg-err" style="font-size:12px; padding:7px 10px;">Нет связи с сервером.</div>';
+    }
+  }
+
+  async function removeSolution(solutionId) {
+    try {
+      const res = await apiPost('deleteSolution', {
+        sessionId: currentSessionId,
+        solutionId: solutionId
+      });
+      if (res.ok) refreshState(false);
+    } catch (err) {
+      showGlobalError('Не удалось удалить запись из копилки.');
+    }
+  }
+
+  function renderSolutionsSidebar() {
+    const wrap = document.getElementById('tvSolutionsList');
+    if (!wrap || !state) return;
+    const sols = state.solutions || [];
+    if (sols.length === 0) {
+      wrap.innerHTML = '<div style="font-size:12px; color:var(--mute); text-align:center; padding:8px 0;">Пока нет сохранённых решений</div>';
+      return;
+    }
+    let html = '';
+    for (let i = sols.length - 1; i >= 0; i--) {
+      const s = sols[i];
+      html += '<div class="sol-item">' +
+        '<div class="sol-item-head">' +
+          '<span class="sol-val-tag">' + escapeHtml(s.valueName) + '</span>' +
+          '<button class="sol-del-btn" title="Удалить запись" data-sol-id="' + escapeHtml(s.solutionId) + '" onclick="removeSolution(this.getAttribute(\'data-sol-id\'))">×</button>' +
+        '</div>' +
+        '<div>' + escapeHtml(s.text) + '</div>' +
+      '</div>';
+    }
+    wrap.innerHTML = html;
   }
 
   /* ==================== ЛОГИКА ЭКРАНА ТВ ТРЕНЕРА ==================== */
   function renderTV() {
     if (!state) return;
+    const solCount = (state.solutions || []).length;
     document.getElementById('tvVotersCounter').textContent =
-      'Правил: ' + state.rules.length + ' / 25  |  Проголосовало: ' + state.totalVoters;
+      'Правил: ' + state.rules.length + ' / 25  |  Голосов: ' + state.totalVoters + '  |  Решений: ' + solCount;
+
+    renderSolutionsSidebar();
 
     const panel = document.getElementById('tvMainPanel');
     if (state.stage === 'collect') {
       const allReady = state.rules.length >= (state.teams.length * state.values.length);
       let html = '';
       if (allReady) {
-        html += '<div class="all-done-banner"><h3>✔ Отлично! Все 5 команд зафиксировали ответы (25 из 25)</h3><p>Нажмите зелёную кнопку <strong>«2. Открыть голосование»</strong> сверху, чтобы у всех участников на смартфонах открылось голосование.</p></div>';
+        html += '<div class="all-done-banner"><h3>✔ Отлично! Все 5 команд зафиксировали ответы (25 из 25)</h3><p>Нажмите зелёную кнопку <strong>«2. Открыть голосование»</strong> сверху, чтобы у всех участников на смартфонах открылось поценностное голосование.</p></div>';
       }
-      html += '<div class="card"><h2>Матрица готовности 5 мини-групп</h2><p class="hint">Первый верифицированный участник от каждой команды вносит по 1 паре («Мы делаем» + «Мы не делаем») в каждую ценность:</p><table class="matrix"><thead><tr><th>Мини-группа</th>';
-      state.values.forEach(v => html += '<th>' + v.name + '</th>');
-      html += '<th>Итог</th></tr></thead><tbody>';
+
+      html += '<div class="card"><h2>Прогресс 5 мини-групп</h2><p class="hint">Колбы заполняются снизу вверх с шагом 20% по мере ввода ценностей. Первая команда, заполнившая 5 из 5, получает золотую звезду лидерства.</p><div class="flasks-grid">';
+
       state.teams.forEach(function(team) {
         let teamDone = 0;
-        const lead = (state.teamLeads && state.teamLeads[team]) ? state.teamLeads[team] : null;
-        const leadBadge = lead ? '<span class="lead-tag">Вводит: ' + escapeHtml(lead.name) + '</span>' : '<span class="lead-tag">Ждём представителя</span>';
-        let rowHtml = '<tr><td><strong>' + team + '</strong>' + leadBadge + '</td>';
+        let checksHtml = '';
         state.values.forEach(function(v) {
-          const ok = state.rules.some(r => r.team === team && r.valueId === v.id);
+          const ok = state.rules.some(function(r) { return r.team === team && r.valueId === v.id; });
           if (ok) teamDone++;
-          rowHtml += ok ? '<td class="cell-ok">✔ Готово</td>' : '<td class="cell-wait">Ожидание...</td>';
+          checksHtml += '<div class="flask-check-row ' + (ok ? 'ok' : '') + '">' +
+            '<span>' + (ok ? '✔' : '○') + '</span>' +
+            '<span>' + escapeHtml(v.name) + '</span>' +
+          '</div>';
         });
-        rowHtml += teamDone === state.values.length
-          ? '<td class="cell-ok">✔ 5 / 5</td></tr>'
-          : '<td class="cell-wait">' + teamDone + ' / 5</td></tr>';
-        html += rowHtml;
+
+        const pct = Math.round((teamDone / state.values.length) * 100);
+        const isComplete = teamDone >= state.values.length;
+        const isFirst = !!(state.firstCompletedTeam && state.firstCompletedTeam === team && isComplete);
+        const teamDisplay = getTeamDisplayName(team);
+        const hasLead = !!(state.teamLeads && state.teamLeads[team]);
+
+        const cardCls = 'flask-card' + (isComplete ? ' is-complete' : '') + (isFirst ? ' is-first' : '');
+        const firstBadgeHtml = isFirst
+          ? '<div class="first-badge"><svg class="gold-star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>Первые!</div>'
+          : '';
+
+        html += '<div class="' + cardCls + '">' +
+          firstBadgeHtml +
+          '<div class="flask-team-title">' + escapeHtml(teamDisplay) + '</div>' +
+          '<div class="flask-team-slot">' + (hasLead ? escapeHtml(team) + ' • подключена' : escapeHtml(team) + ' • ждём группу') + '</div>' +
+          '<div class="flask-tube">' +
+            '<div class="flask-fill" style="height:' + pct + '%;"></div>' +
+            '<div class="flask-ticks">' +
+              '<div class="flask-tick" style="bottom:20%;"></div>' +
+              '<div class="flask-tick" style="bottom:40%;"></div>' +
+              '<div class="flask-tick" style="bottom:60%;"></div>' +
+              '<div class="flask-tick" style="bottom:80%;"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flask-pct-overlay">' + pct + '% <span style="font-size:12px; color:var(--mute); font-weight:600;">(' + teamDone + '/5)</span></div>' +
+          '<div class="flask-checklist">' + checksHtml + '</div>' +
+        '</div>';
       });
-      html += '</tbody></table></div>';
+
+      html += '</div></div>';
       panel.innerHTML = html;
     } else if (state.stage === 'vote') {
       let html = '';
       state.values.forEach(function(v) {
-        const vRules = state.rules.filter(r => r.valueId === v.id);
-        const maxDo = Math.max(1, ...vRules.map(r => state.doCounts[r.ruleId] || 0));
-        const maxDont = Math.max(1, ...vRules.map(r => state.dontCounts[r.ruleId] || 0));
+        const vRules = state.rules.filter(function(r) { return r.valueId === v.id; });
+        const maxDo = Math.max(1, ...vRules.map(function(r) { return state.doCounts[r.ruleId] || 0; }));
+        const maxDont = Math.max(1, ...vRules.map(function(r) { return state.dontCounts[r.ruleId] || 0; }));
 
-        const sortedDo = [...vRules].sort((a, b) => (state.doCounts[b.ruleId] || 0) - (state.doCounts[a.ruleId] || 0));
-        const sortedDont = [...vRules].sort((a, b) => (state.dontCounts[b.ruleId] || 0) - (state.dontCounts[a.ruleId] || 0));
+        const sortedDo = [...vRules].sort(function(a, b) { return (state.doCounts[b.ruleId] || 0) - (state.doCounts[a.ruleId] || 0); });
+        const sortedDont = [...vRules].sort(function(a, b) { return (state.dontCounts[b.ruleId] || 0) - (state.dontCounts[a.ruleId] || 0); });
 
-        html += '<div class="tv-val-card"><div class="tv-val-header">' + v.name + '</div><div class="tv-two-cols">';
+        html += '<div class="tv-val-card"><div class="tv-val-header">' + escapeHtml(v.name) + '</div><div class="tv-two-cols">';
         html += '<div><div class="vote-section-title do-title">✔ МЫ ДЕЛАЕМ (лидеры)</div>';
         sortedDo.forEach(function(r) {
           const c = state.doCounts[r.ruleId] || 0;
@@ -1163,22 +1872,41 @@
       });
       panel.innerHTML = html;
     } else {
-      panel.innerHTML = '<div class="card"><h2>Итоговый Командный Манифест (ТОП-1 по каждой ценности)</h2><p class="hint">Переносим эти 5 правил-победителей на широкоформатный плакат А1 и подписываем всей командой:</p>' + buildWinnersHTML() + '</div>';
+      let solutionsBlockHtml = '';
+      const sols = state.solutions || [];
+      solutionsBlockHtml += '<div class="card"><h2>Копилка решений (Модуль 3)</h2><p class="hint">Зафиксированные формулировки и шаги Конструктора (сохранены в лист <code>Solutions</code> и Блок 3 итогового отчёта):</p>';
+      if (sols.length === 0) {
+        solutionsBlockHtml += '<p class="hint">Решения в копилку пока не добавлены — используйте панель «Копилка решений» слева.</p>';
+      } else {
+        sols.forEach(function(s) {
+          solutionsBlockHtml += '<div class="sol-item" style="margin-bottom:8px;">' +
+            '<div class="sol-item-head"><span class="sol-val-tag">' + escapeHtml(s.valueName) + '</span><span style="font-size:11px; color:var(--mute);">' + escapeHtml(s.createdAt) + '</span></div>' +
+            '<div style="font-size:14px;">' + escapeHtml(s.text) + '</div>' +
+          '</div>';
+        });
+      }
+      solutionsBlockHtml += '</div>';
+
+      panel.innerHTML =
+        '<div class="card"><h2>Итоговый Командный Манифест (ТОП-1 по каждой ценности)</h2><p class="hint">Переносим эти 5 правил-победителей на широкоформатный плакат А1 и подписываем всей командой:</p>' +
+        buildWinnersHTML() + '</div>' + solutionsBlockHtml;
     }
   }
 
   function buildWinnersHTML() {
     let html = '';
     state.values.forEach(function(v, idx) {
-      const vRules = state.rules.filter(r => r.valueId === v.id);
+      const vRules = state.rules.filter(function(r) { return r.valueId === v.id; });
       if (vRules.length === 0) return;
-      const winDo = [...vRules].sort((a, b) => (state.doCounts[b.ruleId] || 0) - (state.doCounts[a.ruleId] || 0))[0];
-      const winDont = [...vRules].sort((a, b) => (state.dontCounts[b.ruleId] || 0) - (state.dontCounts[a.ruleId] || 0))[0];
+      const winDo = [...vRules].sort(function(a, b) { return (state.doCounts[b.ruleId] || 0) - (state.doCounts[a.ruleId] || 0); })[0];
+      const winDont = [...vRules].sort(function(a, b) { return (state.dontCounts[b.ruleId] || 0) - (state.dontCounts[a.ruleId] || 0); })[0];
       const cDo = state.doCounts[winDo.ruleId] || 0;
       const cDont = state.dontCounts[winDont.ruleId] || 0;
-      html += '<div class="manifest-winner"><h3>' + (idx + 1) + '. ' + v.name + '</h3>' +
-        '<div class="win-box-do"><strong>✔ МЫ ДЕЛАЕМ (' + cDo + ' гол.):</strong> ' + escapeHtml(winDo.doText) + '</div>' +
-        '<div class="win-box-dont"><strong>✖ МЫ НЕ ДЕЛАЕМ (' + cDont + ' гол.):</strong> ' + escapeHtml(winDont.dontText) + '</div></div>';
+      const doAuthor = getTeamDisplayName(winDo.team);
+      const dontAuthor = getTeamDisplayName(winDont.team);
+      html += '<div class="manifest-winner"><h3>' + (idx + 1) + '. ' + escapeHtml(v.name) + '</h3>' +
+        '<div class="win-box-do"><strong>✔ МЫ ДЕЛАЕМ (' + cDo + ' гол.):</strong> ' + escapeHtml(winDo.doText) + ' <span class="win-author-tag">(' + escapeHtml(doAuthor) + ')</span></div>' +
+        '<div class="win-box-dont"><strong>✖ МЫ НЕ ДЕЛАЕМ (' + cDont + ' гол.):</strong> ' + escapeHtml(winDont.dontText) + ' <span class="win-author-tag">(' + escapeHtml(dontAuthor) + ')</span></div></div>';
     });
     return html || '<p class="hint">Пока нет сохранённых правил.</p>';
   }
@@ -1189,7 +1917,7 @@
       if (res && res.reportSheetName) {
         const banner = document.getElementById('reportSavedBanner');
         document.getElementById('reportSavedText').textContent =
-          'Лист «' + res.reportSheetName + '» создан в вашей Google Таблице (итоговый ТОП-5 Манифеста + все варианты всех команд).';
+          'Лист «' + res.reportSheetName + '» создан в Google Таблице (ТОП-5 Манифеста, все варианты команд и Блок 3 «Копилка решений»).';
         banner.classList.remove('hidden');
       } else if (newStage !== 'results') {
         document.getElementById('reportSavedBanner').classList.add('hidden');
