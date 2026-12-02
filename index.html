@@ -426,30 +426,12 @@
     box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
   }
   .qr-box img {
-    width: 220px;
-    height: 220px;
+    width: 240px;
+    height: 240px;
     display: block;
-    margin: 10px auto;
+    margin: 12px auto 4px auto;
     border-radius: 8px;
     background: #FFFFFF;
-  }
-  .qr-url {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--green-dark);
-    word-break: break-all;
-    margin-top: 6px;
-  }
-  .qr-short-box {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border);
-    text-align: left;
-  }
-  .qr-short-box input {
-    font-size: 12px;
-    padding: 7px 9px;
-    margin-bottom: 6px;
   }
 
   /* Копилка решений (Модуль 3) */
@@ -894,15 +876,9 @@
       <!-- Левая колонка: QR-код + Копилка решений (вне перерисовываемой зоны) -->
       <div class="tv-sidebar">
         <div class="qr-box">
-          <h3 style="color:var(--green-dark); margin-bottom:4px;">Подключайтесь со смартфона</h3>
+          <h3 style="color:var(--green-dark); margin-bottom:4px;">Подключитесь с телефона</h3>
           <p style="font-size:13px; color:var(--mute);">Комната: <strong id="qrRoomCode" style="color:var(--orange-dark);"></strong></p>
           <img id="qrImage" src="" alt="QR-код для участников" />
-          <div class="qr-url" id="qrUrlText"></div>
-          <div class="qr-short-box">
-            <label class="field-label" style="font-size:11px; color:var(--mute);" for="shortUrlInput">Своя короткая ссылка для этой комнаты (если нужно):</label>
-            <input type="text" id="shortUrlInput" placeholder="Оставьте пустым — ссылка и так короткая" />
-            <button class="btn btn-outline btn-full" style="padding:7px; font-size:12px;" onclick="applyShortUrl()">Обновить QR-код</button>
-          </div>
         </div>
 
         <!-- Модуль 3: Копилка решений -->
@@ -1002,25 +978,10 @@
 
   function updateQrDisplay() {
     if (!currentSessionId) return;
-    const shortKey = 'globus_kk_short_url_' + currentSessionId;
-    const customShort = localStorage.getItem(shortKey) || '';
     const roomUserUrl = APP_URL + '?session=' + encodeURIComponent(currentSessionId);
-    const linkToEncode = customShort || roomUserUrl;
-    const shortInput = document.getElementById('shortUrlInput');
-    if (shortInput) shortInput.value = customShort;
     document.getElementById('qrRoomCode').textContent = currentSessionId;
-    document.getElementById('qrUrlText').textContent = linkToEncode;
     document.getElementById('qrImage').src =
-      'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=16&ecc=L&data=' + encodeURIComponent(linkToEncode);
-  }
-
-  function applyShortUrl() {
-    if (!currentSessionId) return;
-    const shortKey = 'globus_kk_short_url_' + currentSessionId;
-    const val = document.getElementById('shortUrlInput').value.trim();
-    if (val) localStorage.setItem(shortKey, val);
-    else localStorage.removeItem(shortKey);
-    updateQrDisplay();
+      'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=16&ecc=L&data=' + encodeURIComponent(roomUserUrl);
   }
 
   function init() {
